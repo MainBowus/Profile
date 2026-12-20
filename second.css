@@ -1,12 +1,14 @@
-
-/* ...existing code... */
+/* =========================================================
+   Floating social buttons
+   Uses variables defined in style.css
+   ========================================================= */
 .floating-socials {
     position: fixed;
     right: 28px;
     bottom: 32px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
     z-index: 99;
     opacity: 0;
     pointer-events: none;
@@ -16,75 +18,82 @@
     opacity: 1;
     pointer-events: auto;
 }
-.floating-socials a img {
-    width: 38px;
-    height: 38px;
-    background: #222;
-    border-radius: 50%;
-    padding: 7px;
-    transition: background 0.2s, transform 0.18s;
-    filter: invert(1);
-}
-.floating-socials a img:hover {
-    background: #6c64ff !important;
-    transform: scale(1.12);
-}
-/* เพิ่มใน style.css */
-.floating-socials {
-    position: fixed;
-    right: 28px;
-    bottom: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    z-index: 99;
-}
 
+/* the circle is the link itself, so the white icon stays readable */
 .floating-socials a {
     position: relative;
+    width: 46px;
+    height: 46px;
     display: flex;
     align-items: center;
-    text-decoration: none;
-}
-
-.floating-socials a img {
-    width: 38px;
-    height: 38px;
-    background: #222;
+    justify-content: center;
     border-radius: 50%;
-    padding: 7px;
+    background: rgba(13, 13, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.floating-socials a img {
+    width: 22px;
+    height: 22px;
     filter: invert(1);
-    transition: background 0.2s, transform 0.18s;
+}
+.floating-socials a:hover,
+.floating-socials a:focus-visible {
+    border-color: var(--gold);
+    background: rgba(245, 197, 66, 0.12);
+    box-shadow: 0 0 22px rgba(245, 197, 66, 0.35);
 }
 
-.floating-socials a img:hover {
-    background: #6c63ff;
-    transform: scale(1.12);
-}
-
+/* Tooltip label */
 .floating-socials .social-label {
     opacity: 0;
     visibility: hidden;
-    background: #232323;
-    color: #fff;
-    font-size: 1rem;
+    background: #12121b;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 600;
-    border-radius: 6px;
-    padding: 6px 6px;
-    margin-right: 12px;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    padding: 6px 12px;
     white-space: nowrap;
     position: absolute;
-    right: 120%;
+    right: calc(100% + 12px);
     top: 50%;
     transform: translateY(-50%) translateX(10px);
     transition: opacity 0.18s, visibility 0.18s, transform 0.18s;
     pointer-events: none;
-    box-shadow: 0 2px 12px #0002;
 }
-
-.floating-socials a:hover .social-label {
+.floating-socials a:hover .social-label,
+.floating-socials a:focus-visible .social-label {
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) translateX(0);
 }
 
+/* Touch devices have no hover, so hide tooltips there */
+@media (hover: none) {
+    .floating-socials .social-label {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .floating-socials {
+        right: 12px;
+        bottom: 16px;
+        gap: 10px;
+    }
+    .floating-socials a {
+        width: 40px;
+        height: 40px;
+    }
+    .floating-socials a img {
+        width: 19px;
+        height: 19px;
+    }
+}

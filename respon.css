@@ -1,15 +1,17 @@
+/* =========================================================
+   Responsive rules
+   ========================================================= */
+
 @media (max-width: 1100px) {
     .about-container {
         flex-direction: column;
         align-items: center;
-        gap: 32px;
-        padding: 0 16px;
+        gap: 40px;
     }
     .about-img {
-        margin-bottom: 0;
-        min-width: 220px;
-        max-width: 320px;
-        width: 80vw;
+        min-width: 0;
+        max-width: 360px;
+        width: min(86vw, 360px);
     }
     .about-text {
         max-width: 100%;
@@ -18,86 +20,123 @@
 }
 
 @media (max-width: 900px) {
+    html {
+        scroll-padding-top: 0; /* navbar is not fixed on small screens */
+    }
     .navbar {
         flex-direction: column;
         gap: 12px;
-        padding: 18px 8px 0 8px;
+        padding: 16px 12px;
         position: static;
-        background: rgba(24,24,24,0.95);
+        background: transparent;
     }
-    .nav-links {
-        gap: 18px;
+    .navbar .nav-links {
+        gap: 10px 22px;
         flex-wrap: wrap;
         justify-content: center;
     }
-    .hero h1 {
-        font-size: 1.5rem;
+    .hero {
+        min-height: 85vh;
+        min-height: 85svh;
     }
-    .about-img {
-        min-width: 0;
-        max-width: 90vw;
-        width: 90vw;
-    }
-    .whatido-cards, .portfolio-cards {
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-    }
-    .whatido-card, .portfolio-card {
-        width: 95vw;
-        max-width: 400px;
+    .hero-content {
+        margin-top: 0;
     }
     .contact-container {
-        width: 98vw;
-        min-width: 0;
-        max-width: 98vw;
-        padding: 32px 0;
+        padding: 48px 20px;
     }
 }
 
 @media (max-width: 600px) {
-    .navbar {
-        padding: 12px 4px 0 4px;
-    }
-    .logo {
+    .navbar .logo {
         font-size: 1.1rem;
     }
-    .nav-links {
-        gap: 10px;
-        font-size: 0.95rem;
+    .navbar .nav-links {
+        gap: 8px 16px;
+    }
+    .navbar .nav-links a {
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
     }
     .hero {
-        height: 320px;
-        padding: 0 4px;
+        min-height: 78vh;
+        min-height: 78svh;
     }
-    .hero h1 {
-        font-size: 1.1rem;
+    .hero::after {
+        display: none;
     }
-    .about-section, .whatido-section, .portfolio-section, .contact-section {
-        padding-left: 4px;
-        padding-right: 4px;
+    .about-section {
+        padding: 70px 16px;
     }
-    .about-img {
-        min-width: 0;
-        max-width: 96vw;
-        width: 96vw;
+    .whatido-section,
+    .portfolio-section {
+        padding-top: 70px;
     }
-    .whatido-card, .portfolio-card {
-        min-width: 0;
-        max-width: 98vw;
-        width: 98vw;
-        padding: 18px 8px 16px 8px;
+    .whatido-cards,
+    .portfolio-cards {
+        gap: 0 16px;
+    }
+    .whatido-card {
+        padding: 28px 22px 22px 22px;
     }
     .portfolio-card img {
-        height: 120px;
+        height: 170px;
+    }
+    .contact-section {
+        padding: 70px 0 80px 0;
     }
     .contact-container {
-        padding: 18px 0;
-        width: 100vw;
-        min-width: 0;
-        max-width: 100vw;
+        padding: 36px 16px;
     }
     .footer {
-        padding: 18px 0 12px 0;
+        padding: 36px 16px 24px 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .skills-section {
+        padding-top: 80px;
+    }
+    .roadmap-section {
+        padding: 80px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-section {
+        padding: 70px 16px 40px 16px;
+    }
+    .skills-grid {
+        gap: 16px;
+        margin-top: 36px;
+    }
+    .skills-group {
+        padding: 22px 20px 24px 20px;
+    }
+    .skills-legend {
+        line-height: 1.8;
+    }
+    .roadmap-section {
+        padding: 70px 12px;
+    }
+    .roadmap-item {
+        padding-left: 52px;
+    }
+    .roadmap-list::before {
+        left: 15px;
+    }
+    .roadmap-dot {
+        left: 4px;
+        width: 22px;
+        height: 22px;
+    }
+    .roadmap-card {
+        padding: 18px 18px;
+    }
+    .back-to-top {
+        left: 12px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
     }
 }
