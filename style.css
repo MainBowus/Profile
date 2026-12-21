@@ -1,4 +1,7 @@
-
+/* =========================================================
+   MainBowUs – Dark / Purple / Gold, minimal & technical
+   Change the whole theme from the variables below.
+   ========================================================= */
 :root {
     --bg: #07070b;
     --surface: #0d0d14;
@@ -429,6 +432,8 @@ button:focus-visible {
 }
 /* light tile so black icons stay visible on the dark theme */
 .whatido-icon {
+    font-size: 1.9rem; /* for emoji icons */
+    line-height: 1;
     width: 64px;
     height: 64px;
     border-radius: 16px;
@@ -1123,8 +1128,12 @@ button:focus-visible {
         scroll-behavior: auto;
     }
     *, *::before, *::after {
-        transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
+}
+
+/* "Reduce motion": keep the scroll fade-in, drop the sliding/zooming */
+html.reduce-motion [data-aos] {
+    transform: none !important;
 }

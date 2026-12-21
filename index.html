@@ -63,7 +63,7 @@
             <h1>
                 <span id="typed-name"></span>
             </h1>
-            <p>Software Engineering Student • Aspiring DevOps Engineer • Photographer &amp; Editor</p>
+            <p>Software Engineering Student • Aspiring DevOps Engineer • Minecraft Server Admin</p>
             <div class="socials">
                 <a href="https://www.instagram.com/mainbowus/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-aos="zoom-in" data-aos-delay="200">
                     <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="width:32px;height:32px;filter:invert(1);">
@@ -110,9 +110,6 @@
                     I learn best by building. I love hands-on experiments, solving problems on my own, and automating whatever I can, from my Arch Linux setup to deployment workflows. My goal is to design and run reliable infrastructure, build my own home server, and one day work from anywhere.
                 </p>
                 <p>
-                    Outside of tech, I'm passionate about <b>photography</b> and <b>editing</b>. I love capturing moments and expressing my creativity through visual storytelling.
-                </p>
-                <p>
                     When I'm away from the keyboard, you'll find me running Harperfun, my Minecraft MMO + Survival server, playing guitar, learning Japanese, or smashing shuttlecocks on the badminton court.
                 </p>
             </div>
@@ -147,11 +144,11 @@
                 </div>
                 <div class="whatido-card" data-aos="zoom-in-up" data-aos-delay="600">
                     <div class="whatido-icon">
-                        <img src="https://img.icons8.com/?size=100&amp;id=59822&amp;format=png&amp;color=000000" alt="Photography &amp; Editing icon" loading="lazy" decoding="async">
+                        <span role="img" aria-label="Pickaxe">⛏️</span>
                     </div>
-                    <div class="whatido-card-title">Photography<br>&amp; Editing</div>
+                    <div class="whatido-card-title">Game &amp; Server<br>Design</div>
                     <div class="whatido-card-desc">
-                        I love capturing moments and telling stories through photography, then bringing them to life by editing photos and videos into unique visual content.
+                        I run Harperfun, a Minecraft MMO + Survival server. I shape the concept, quests and maps, brief the team and test every update before it goes live.
                     </div>
                 </div>
             </div>
@@ -289,7 +286,7 @@
     <!-- Creative Works Section -->
     <section class="portfolio-section" id="photo">
         <div class="portfolio-container">
-            <div class="portfolio-title" data-aos="fade-up">VIDEO CONTENT</div>
+            <div class="portfolio-title" data-aos="fade-up">VIDEO, PHOTOGRAPHY &amp; EDITING</div>
             <h2 class="portfolio-heading" data-aos="fade-up" data-aos-delay="100">MY CREATIVE WORKS</h2>
 
             <!-- ===== Videos ===== -->
@@ -301,7 +298,7 @@
                     <span class="portfolio-btn is-soon">TikTok · Soon</span>
                 </div>
             </div>
-            <div class="creative-grid is-last">
+            <div class="creative-grid">
                 <!--
                     These two are SAMPLE clips (files in ./Video). To use a real YouTube video,
                     replace the whole <video> element with:
@@ -342,26 +339,29 @@
                 </article>
             </div>
 
-            <!--
-                PHOTOGRAPHY & EDITING: hidden until there are real works to show.
-                When you have some, paste this block here (above the closing </div> of the container)
-                and replace the image, title and description with your own:
-
-                <div class="creative-subhead">
-                    <div class="creative-label">PHOTOGRAPHY &amp; EDITING</div>
+            <!-- ===== Photography & editing ===== -->
+            <div class="creative-subhead" data-aos="fade-up">
+                <div class="creative-label">PHOTOGRAPHY &amp; EDITING</div>
+            </div>
+            <div class="creative-grid is-last">
+                <!-- Sample images (Unsplash). Replace the src with your own files in ./Photo when ready. -->
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="portfolio-status">Sample</span>
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Street photography sample" loading="lazy" decoding="async">
+                    <div class="portfolio-card-title">Street Photography</div>
+                    <p class="portfolio-card-desc">Moments captured on the street, one frame at a time.</p>
+                    <div class="portfolio-tags"><span>Photography</span><span>Street</span></div>
+                    <span class="portfolio-btn is-soon">Gallery soon</span>
                 </div>
-                <div class="creative-grid is-last">
-                    <div class="portfolio-card" data-aos="fade-up">
-                        <span class="portfolio-status">Photo</span>
-                        <img src="./Photo/your-photo.jpg" alt="Describe the photo" loading="lazy" decoding="async">
-                        <div class="portfolio-card-title">Title</div>
-                        <p class="portfolio-card-desc">Short description</p>
-                        <div class="portfolio-tags"><span>Photography</span></div>
-                        <a href="LINK_TO_GALLERY" class="portfolio-btn" target="_blank" rel="noopener noreferrer">View</a>
-                    </div>
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="250">
+                    <span class="portfolio-status">Sample</span>
+                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Photo editing sample" loading="lazy" decoding="async">
+                    <div class="portfolio-card-title">Photo &amp; Video Editing</div>
+                    <p class="portfolio-card-desc">Turning raw shots and footage into polished visual stories.</p>
+                    <div class="portfolio-tags"><span>Photo Editing</span><span>Video Editing</span></div>
+                    <span class="portfolio-btn is-soon">Gallery soon</span>
                 </div>
-                (then remove "is-last" from the videos grid above)
-            -->
+            </div>
         </div>
     </section>
 
@@ -442,13 +442,15 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // With "reduce motion" on, sections still fade in (no sliding or zooming)
+            if (reduceMotion) document.documentElement.classList.add('reduce-motion');
 
             /* ---------- AOS ---------- */
             AOS.init({
                 duration: 900,
-                once: true, // once shown, content stays visible
+                once: false, // replays every time you scroll to a section
                 offset: 60,
-                disable: reduceMotion
+                disable: false
             });
 
             // Lazy images and web fonts change the page height after load,
@@ -483,7 +485,6 @@
             new Typed('#typed-contact', {
                 strings: [
                     "Have a project in mind?",
-                    "อยากทำเว็บหรือแอปไหม?",
                     "Let's build something great together!"
                 ],
                 typeSpeed: 40,
