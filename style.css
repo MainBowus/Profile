@@ -1,7 +1,4 @@
-/* =========================================================
-   MainBowUs – Dark / Purple / Gold, minimal & technical
-   Change the whole theme from the variables below.
-   ========================================================= */
+
 :root {
     --bg: #07070b;
     --surface: #0d0d14;
@@ -536,8 +533,13 @@ button:focus-visible {
     margin-bottom: 18px;
     height: 200px;
     object-fit: cover;
-    filter: grayscale(0.85) brightness(0.8);
+    filter: grayscale(0.35) brightness(0.88); /* keeps real screenshots recognisable */
     transition: transform 0.5s ease, filter 0.5s ease;
+}
+/* website screenshots look best anchored to the top of the page */
+.portfolio-card img[src*="chiphai"],
+.portfolio-card img[src*="clubtu"] {
+    object-position: top center;
 }
 .portfolio-card:hover img {
     transform: scale(1.06);
