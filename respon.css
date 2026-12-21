@@ -72,14 +72,19 @@
     .portfolio-section {
         padding-top: 70px;
     }
-    .whatido-cards,
-    .portfolio-cards {
+    .whatido-cards {
         gap: 0 16px;
+    }
+    .portfolio-cards {
+        gap: 20px;
+        padding-bottom: 70px;
     }
     .whatido-card {
         padding: 28px 22px 22px 22px;
     }
-    .portfolio-card img {
+    .portfolio-card img,
+    .portfolio-cover,
+    .portfolio-more-icon {
         height: 170px;
     }
     .contact-section {
@@ -97,9 +102,6 @@
     .skills-section {
         padding-top: 80px;
     }
-    .roadmap-section {
-        padding: 80px 16px;
-    }
 }
 
 @media (max-width: 600px) {
@@ -116,27 +118,23 @@
     .skills-legend {
         line-height: 1.8;
     }
-    .roadmap-section {
-        padding: 70px 12px;
-    }
-    .roadmap-item {
-        padding-left: 52px;
-    }
-    .roadmap-list::before {
-        left: 15px;
-    }
-    .roadmap-dot {
-        left: 4px;
-        width: 22px;
-        height: 22px;
-    }
-    .roadmap-card {
-        padding: 18px 18px;
-    }
     .back-to-top {
         left: 12px;
         bottom: 16px;
         width: 40px;
         height: 40px;
+    }
+}
+
+@media (max-width: 900px) {
+    .creative-feature {
+        grid-template-columns: 1fr;
+    }
+    .creative-feature-media {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+    .creative-feature-body {
+        padding: 28px 22px;
     }
 }
