@@ -773,68 +773,118 @@ button:focus-visible {
 }
 
 /* =========================================================
-   Creative works: featured video block
+   Creative works: videos + photography (one shared grid width)
    ========================================================= */
-@keyframes playpulse {
-    to { box-shadow: 0 0 0 22px rgba(245, 197, 66, 0); }
-}
-
-.creative-feature {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
+.creative-subhead {
     width: min(1076px, calc(100% - 32px));
     margin: 48px auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    text-align: left;
+}
+.creative-grid + .creative-subhead {
+    margin-top: 64px;
+}
+.creative-label {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+    white-space: nowrap;
+}
+.creative-label::before {
+    content: "//";
+    color: var(--accent-text);
+}
+.creative-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent);
+}
+.creative-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.creative-links .portfolio-btn {
+    margin-left: 0;
+    padding: 7px 16px;
+    font-size: 0.72rem;
+}
+.creative-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: min(1076px, calc(100% - 32px));
+    margin: 0 auto;
+    counter-reset: proj;
+    text-align: left;
+}
+.creative-subhead + .creative-grid {
+    margin-top: 20px;
+}
+.creative-grid.is-last {
+    margin-bottom: 100px;
+}
+.creative-grid .portfolio-card {
+    max-width: none;
+}
+.creative-grid .portfolio-card img {
+    height: 240px;
+}
+
+/* video cards */
+.video-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     background: var(--card);
     border: var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
-    text-align: left;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
-.creative-feature:hover {
+.video-card:hover {
     border-color: rgba(139, 92, 246, 0.5);
     box-shadow: var(--shadow), var(--glow);
 }
-.creative-feature-media {
+.video-media {
     position: relative;
-    min-height: 300px;
-    display: grid;
-    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.7), transparent 55%),
-        radial-gradient(circle at 85% 80%, rgba(245, 197, 66, 0.4), transparent 50%),
-        var(--dots),
-        #10101a;
-    background-size: auto, auto, 28px 28px, auto;
+        radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.25), transparent 60%),
+        #05050a;
 }
-.play-btn {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--gold);
-    background: rgba(7, 7, 11, 0.55);
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.45);
-    animation: playpulse 2.4s ease-out infinite;
-}
-.play-btn svg {
-    width: 34px;
-    height: 34px;
-    margin-left: 5px; /* optically centers the triangle */
-}
-.creative-platforms {
+.video-media video,
+.video-media iframe {
     position: absolute;
-    left: 16px;
-    bottom: 16px;
-    display: flex;
-    gap: 8px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    object-fit: contain; /* vertical clips get neat side bars */
 }
-.creative-platforms span {
+.video-platform {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    pointer-events: none;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -844,44 +894,43 @@ button:focus-visible {
     padding: 4px 10px;
     border-radius: 999px;
 }
-.creative-feature-body {
-    padding: 40px 38px;
+.video-media .portfolio-status {
+    pointer-events: none;
+}
+.video-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
+    padding: 22px 24px 26px 24px;
 }
-.creative-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: var(--gold);
-    margin-bottom: 12px;
+.video-body h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
 }
-.creative-feature-body h3 {
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-    letter-spacing: -0.3px;
+.video-body p {
+    flex-grow: 1;
     margin: 0 0 14px 0;
-}
-.creative-feature-body p {
     color: var(--muted);
-    line-height: 1.75;
-    margin: 0 0 20px 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
 }
-.creative-feature .portfolio-tags {
-    margin: 0 0 26px 0;
+.video-body .portfolio-tags {
+    margin: 0 0 16px 0;
 }
-.creative-actions {
+.video-meta {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--muted);
 }
-.creative-actions .portfolio-btn {
-    margin-left: 0;
-}
-.creative-feature + .portfolio-cards {
-    margin-top: 28px;
+.video-meta span + span::before {
+    content: "·";
+    margin-right: 14px;
+    color: rgba(255, 255, 255, 0.3);
 }
 
 /* =========================================================

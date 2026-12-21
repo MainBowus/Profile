@@ -292,49 +292,72 @@
             <div class="portfolio-title" data-aos="fade-up">VIDEO, PHOTOGRAPHY &amp; EDITING</div>
             <h2 class="portfolio-heading" data-aos="fade-up" data-aos-delay="100">MY CREATIVE WORKS</h2>
 
-            <!-- Featured: server content (YouTube / TikTok) -->
-            <div class="creative-feature" data-aos="fade-up" data-aos-delay="200">
-                <div class="creative-feature-media">
-                    <span class="portfolio-status">Coming soon</span>
-                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></svg></span>
-                    <div class="creative-platforms"><span>YouTube</span><span>TikTok</span></div>
-                </div>
-                <div class="creative-feature-body">
-                    <div class="creative-kicker">// SERVER CONTENT</div>
-                    <h3>Harperfun Updates &amp; Devlogs</h3>
-                    <p>Videos about the Harperfun Minecraft server: update showcases, behind-the-scenes devlogs and trailers, planned for YouTube and TikTok.</p>
-                    <div class="portfolio-tags"><span>Minecraft</span><span>Devlogs</span><span>Trailers</span><span>Updates</span></div>
-                    <div class="creative-actions">
-                        <!-- When the channels are ready, change each span into: <a href="CHANNEL_URL" class="portfolio-btn" target="_blank" rel="noopener noreferrer">YouTube</a> -->
-                        <span class="portfolio-btn is-soon">YouTube · Soon</span>
-                        <span class="portfolio-btn is-soon">TikTok · Soon</span>
-                    </div>
+            <!-- ===== Videos ===== -->
+            <div class="creative-subhead" data-aos="fade-up">
+                <div class="creative-label">SERVER VIDEOS</div>
+                <div class="creative-links">
+                    <!-- When the channels are ready, change each span into: <a href="CHANNEL_URL" class="portfolio-btn" target="_blank" rel="noopener noreferrer">YouTube</a> -->
+                    <span class="portfolio-btn is-soon">YouTube · Soon</span>
+                    <span class="portfolio-btn is-soon">TikTok · Soon</span>
                 </div>
             </div>
-
-            <div class="portfolio-cards">
+            <div class="creative-grid">
                 <!--
-                    To add a video card, copy this block into this grid:
-                    <div class="portfolio-card" data-aos="fade-up">
-                        <span class="portfolio-status">YouTube</span>
-                        <img src="./Photo/your-thumbnail.jpg" alt="Video title" loading="lazy" decoding="async">
-                        <div class="portfolio-card-title">Video title</div>
-                        <p class="portfolio-card-desc">Short description</p>
-                        <div class="portfolio-tags"><span>Minecraft</span></div>
-                        <a href="VIDEO_URL" class="portfolio-btn" target="_blank" rel="noopener noreferrer">Watch</a>
-                    </div>
+                    These two are SAMPLE clips (files in ./Video). To use a real YouTube video,
+                    replace the whole <video> element with:
+                    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video title" loading="lazy" allowfullscreen></iframe>
+                    For a local file, just swap the poster and source paths.
                 -->
-                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
+                <article class="video-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-media">
+                        <video controls preload="none" playsinline poster="./Video/harperfun-update-sample.jpg">
+                            <source src="./Video/harperfun-update-sample.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="video-platform">YouTube</span>
+                        <span class="portfolio-status">Sample clip</span>
+                    </div>
+                    <div class="video-body">
+                        <h3>Harperfun Server Update #1</h3>
+                        <p>A look at what is new on the Harperfun server: new maps, bosses and dungeons for the MMO side.</p>
+                        <div class="portfolio-tags"><span>Minecraft</span><span>Update</span><span>MMO + Survival</span></div>
+                        <div class="video-meta"><span>0:08</span><span>16:9</span><span>Sample</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="video-media">
+                        <video controls preload="none" playsinline poster="./Video/harperfun-devlog-sample.jpg">
+                            <source src="./Video/harperfun-devlog-sample.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="video-platform">TikTok</span>
+                        <span class="portfolio-status">Sample clip</span>
+                    </div>
+                    <div class="video-body">
+                        <h3>Devlog #1: Building the MMO Map</h3>
+                        <p>A short behind-the-scenes devlog about the 2000×2000-block MMO map and how it comes together.</p>
+                        <div class="portfolio-tags"><span>Minecraft</span><span>Devlog</span><span>Map Design</span></div>
+                        <div class="video-meta"><span>0:08</span><span>9:16</span><span>Sample</span></div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ===== Photography & editing ===== -->
+            <div class="creative-subhead" data-aos="fade-up">
+                <div class="creative-label">PHOTOGRAPHY &amp; EDITING</div>
+            </div>
+            <div class="creative-grid is-last">
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
                     <span class="portfolio-status">Photo</span>
-                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Street photography sample" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Street photography sample" loading="lazy" decoding="async">
                     <div class="portfolio-card-title">Street Photography</div>
                     <p class="portfolio-card-desc">Moments captured on the street, one frame at a time.</p>
                     <div class="portfolio-tags"><span>Photography</span><span>Street</span></div>
                     <span class="portfolio-btn is-soon">Gallery soon</span>
                 </div>
-                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="250">
                     <span class="portfolio-status">Edit</span>
-                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Photo editing sample" loading="lazy" decoding="async">
+                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Photo editing sample" loading="lazy" decoding="async">
                     <div class="portfolio-card-title">Photo &amp; Video Editing</div>
                     <p class="portfolio-card-desc">Turning raw shots and footage into polished visual stories.</p>
                     <div class="portfolio-tags"><span>Photo Editing</span><span>Video Editing</span></div>
@@ -462,7 +485,6 @@
             new Typed('#typed-contact', {
                 strings: [
                     "Have a project in mind?",
-                    "อยากทำเว็บหรือแอปไหม?",
                     "Let's build something great together!"
                 ],
                 typeSpeed: 40,

@@ -127,14 +127,25 @@
 }
 
 @media (max-width: 900px) {
-    .creative-feature {
+    .creative-grid {
         grid-template-columns: 1fr;
     }
-    .creative-feature-media {
-        min-height: 0;
-        aspect-ratio: 16 / 9;
+    .creative-grid .portfolio-card img {
+        height: 220px;
     }
-    .creative-feature-body {
-        padding: 28px 22px;
+    .creative-subhead {
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .creative-grid .portfolio-card img {
+        height: 180px;
+    }
+    .creative-label {
+        letter-spacing: 2px;
+    }
+    .video-body {
+        padding: 18px 18px 22px 18px;
     }
 }
